@@ -22,7 +22,8 @@ return new class extends Migration
             $table->enum('modo_atencion', ['Remoto', 'A domicilio']);
             $table->text('detalle_problema');
             $table->string('direccion', 255);
-            $table->dateTime('fecha_hora');
+            $table->date('fecha');
+            $table->time('hora');
             $table->enum('estado', ['Aceptada', 'Sin aceptar'])->nullable()->default('Sin aceptar');
             $table->timestamps();
         });

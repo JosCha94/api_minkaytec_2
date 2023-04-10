@@ -54,20 +54,21 @@ class SolicitudController extends Controller
             // $services = implode(',', $request->servicio);
             $services = ('Reparacion,Mantenimiento');
 
-            $sql = "INSERT INTO `solicitudes`(`ClientePK`, `servicio`, `equipo`, `modo_atencion`, `detalle_problema`, `direccion`, `fecha_hora`,`created_at`, `updated_at`) VALUES ( $request->id,'$services','Laptop','A domicilio','Esta malita','En mi casa','9999-12-31 23:59:59',CURRENT_TIMESTAMP(),CURRENT_TIMESTAMP())";
-            $solicitud = DB::select($sql);
+            // $sql = "INSERT INTO `solicitudes`(`ClientePK`, `servicio`, `equipo`, `modo_atencion`, `detalle_problema`, `direccion`, `fecha`, `hora`,`created_at`, `updated_at`) VALUES ( $request->id,'$services','Laptop','A domicilio','Esta malita','En mi casa','9999-12-31', '23:59:59',CURRENT_TIMESTAMP(),CURRENT_TIMESTAMP())";
+            // $solicitud = DB::select($sql);
 
-            // $solicitud = new Solicitud;
-            // $solicitud->ClientePK=$request->id;
-            // $solicitud->servicio=$services;
-            // $solicitud->equipo='Laptop';
-            // $solicitud->modo_atencion='A domicilio';
-            // $solicitud->detalle_problema='Esta malita';
-            // $solicitud->direccion='En mi casa';
-            // $solicitud->fecha_hora='9999-12-31 23:59:59';
-            // $solicitud->save();
+            $solicitud = new Solicitud;
+            $solicitud->ClientePK=$request->id;
+            $solicitud->servicio=$services;
+            $solicitud->equipo='Laptop';
+            $solicitud->modo_atencion='A domicilio';
+            $solicitud->detalle_problema='Esta malita';
+            $solicitud->direccion='En mi casa';
+            $solicitud->fecha='9999-12-31';
+            $solicitud->hora='23:59:59';
+            $solicitud->save();
 
-            $SoliUsrRolTec->store($request, 2, 2,);
+            $SoliUsrRolTec->store($request, $solicitud->idSolicitud, 2,);
                 DB::commit();
                 
             return json_encode('Solicitud creada');
@@ -76,7 +77,7 @@ class SolicitudController extends Controller
 
             $msj = $e->getMessage();
             return json_encode('Ocurrio un error y no se ha podido hacer la solicitud, intentelo nuevamente');
-            // return $msj;
+            return $msj;
         }
     }
 

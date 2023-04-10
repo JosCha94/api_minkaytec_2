@@ -39,25 +39,25 @@ class SolicitudUsuarioRolTecnicoController extends Controller
     {
         try {
             if ($solicitud_id != null && $tecnico_pk != null) {
-                // $SoliUsrRol = SolicitudUsuarioRolTecnico::create([
-                //     'idSolicitud' => $solicitud_id,
-                //     'TecnicoPK' => $tecnico_pk,
-                // ]);
-                $sql = "INSERT INTO `solicitud_usuario_rol_tecnico`(`idSolicitud`, `TecnicoPK`)                 
-                VALUES ($solicitud_id,$tecnico_pk)";
-                $solicitud = DB::select($sql);
+                $SoliUsrRol = SolicitudUsuarioRolTecnico::create([
+                    'idSolicitud' => $solicitud_id,
+                    'TecnicoPK' => $tecnico_pk,
+                ]);
+                // $sql = "INSERT INTO `solicitud_usuario_rol_tecnico`(`idSolicitud`, `TecnicoPK`)                 
+                // VALUES ($solicitud_id,$tecnico_pk)";
+                // $solicitud = DB::select($sql);
                 return response()->json([
                     'estado' => 1,
                     'message' => 'Se agrego solicitud al tecnico'
                 ], 201);
             } elseif ($request->solicitud != '' && $request->tecnico != '') {
-                // $SoliUsrRol = SolicitudUsuarioRolTecnico::create([
-                //     'idSolicitud' => $request->solicitud,
-                //     'TecnicoPK' => $request->tecnico,
-                // ]);
-                $sql = "INSERT INTO `solicitud_usuario_rol_tecnico`(`idSolicitud`, `TecnicoPK`)                 
-                VALUES ($request->solicitud,$request->tecnico)";
-                $solicitud = DB::select($sql);
+                $SoliUsrRol = SolicitudUsuarioRolTecnico::create([
+                    'idSolicitud' => $request->solicitud,
+                    'TecnicoPK' => $request->tecnico,
+                ]);
+                // $sql = "INSERT INTO `solicitud_usuario_rol_tecnico`(`idSolicitud`, `TecnicoPK`)                 
+                // VALUES ($request->solicitud,$request->tecnico)";
+                // $solicitud = DB::select($sql);
                 return response()->json([
                     'estado' => 1,
                     'message' => 'Se agrego solicitud al tecnico'

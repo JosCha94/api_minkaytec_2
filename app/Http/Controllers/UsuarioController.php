@@ -24,10 +24,12 @@ class UsuarioController extends Controller
 
     public function obtenerUsuarios()
     {
-        $usuarios = Usuario::all();
-        //         return response()->json([
-        //     'usuarios' => $usuarios
-        // ]);
+        // $usuarios = Usuario::all();
+        // //         return response()->json([
+        // //     'usuarios' => $usuarios
+        // // ]);
+        $sql = "CALL SP_Usuarios";
+        $usuarios = DB::select($sql);
         return json_encode($usuarios);
     }
 

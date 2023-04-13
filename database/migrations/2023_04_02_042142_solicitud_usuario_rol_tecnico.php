@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('idSolicitud');
             $table->unsignedBigInteger('TecnicoPK');
             $table->enum('estado', ['Aceptada', 'Reprogramada', 'Rechazada', 'Sin aceptar'])->default('Sin aceptar');
-            $table->string('observaciones', 45)->nullable();
+            $table->string('observaciones', 100)->nullable();
             $table->timestamps();
 
             $table->foreign('idSolicitud')

@@ -8,6 +8,7 @@ use Exception;
 use Illuminate\Support\Facades\DB;
 
 
+
 class SolicitudController extends Controller
 {
     /**
@@ -36,47 +37,88 @@ class SolicitudController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request, SolicitudUsuarioRolTecnicoController $SoliUsrRolTec )
+    // public function store(Request $request, SolicitudUsuarioRolTecnicoController $SoliUsrRolTec )
+    // {
+    //     try {
+    //         DB::beginTransaction();
+    //         // $datos = $request->validate([
+    //         //     'servicio' => 'required|in:Reparación,Mantenimiento,Instalacion de Programas',
+    //         //     'equipo' => 'required|in:Computadora,LapTop,Tablet,SmartPhone',
+    //         //     'atencion' => 'required|in:Remoto,A domicilio',
+    //         //     'descripcion' => 'required',
+    //         //     'direccion' => 'required',
+    //         //     'fecha_hora' => 'nullable',
+    //         //     'idTecnico' => 'nullable',
+    //         //     'idRolTec' => 'nullable',
+    //         // ]);
+
+    //         // $services = implode(',', $request->servicio);
+    //         $services = ('Reparacion,Mantenimiento');
+
+    //         // $sql = "INSERT INTO `solicitudes`(`ClientePK`, `servicio`, `equipo`, `modo_atencion`, `detalle_problema`, `direccion`, `fecha`, `hora`,`created_at`, `updated_at`) VALUES ( $request->id,'$services','Laptop','A domicilio','Esta malita','En mi casa','9999-12-31', '23:59:59',CURRENT_TIMESTAMP(),CURRENT_TIMESTAMP())";
+    //         // $solicitud = DB::select($sql);
+
+    //         $solicitud = new Solicitud;
+    //         $solicitud->ClientePK=3;
+    //         $solicitud->servicio=$request->servicios;
+    //         $solicitud->equipo=$request->equipo;
+    //         $solicitud->modo_atencion=$request->atencion;
+    //         $solicitud->detalle_problema=$request->problema;
+    //         $solicitud->direccion=$request->direccion;
+    //         $solicitud->fecha=$request->fecha;
+    //         $solicitud->hora=$request->hora;
+    //         $solicitud->save();
+
+    //         $SoliUsrRolTec->store($request, $solicitud->idSolicitud, $request->tecnico);
+    //             DB::commit();
+                
+    //         return json_encode('Solicitud creada');
+    //     } catch (Exception $e) {
+    //         DB::rollback();
+
+    //         $msj = $e->getMessage();
+    //         return json_encode('Ocurrio un error y no se ha podido hacer la solicitud, intentelo nuevamente');
+    //         return $msj;
+    //     }
+    // }
+
+    public function store(Request $request)
     {
         try {
-            DB::beginTransaction();
-            // $datos = $request->validate([
-            //     'servicio' => 'required|in:Reparación,Mantenimiento,Instalacion de Programas',
-            //     'equipo' => 'required|in:Computadora,LapTop,Tablet,SmartPhone',
-            //     'atencion' => 'required|in:Remoto,A domicilio',
-            //     'descripcion' => 'required',
-            //     'direccion' => 'required',
-            //     'fecha_hora' => 'nullable',
-            //     'idTecnico' => 'nullable',
-            //     'idRolTec' => 'nullable',
-            // ]);
-
             // $services = implode(',', $request->servicio);
-            $services = ('Reparacion,Mantenimiento');
+          $request->validate([
+                'servicios' => 'required',
+                'equipo' => 'required|in:Computadora,LapTop',
+                'atencion' => 'required|in:Remoto,A domicilio',
+                'problema' => 'required',
+                'direccion' => 'nullable',
+                'fecha' => 'required|date_format:Y-m-d',
+                'hora' => 'required|date_format:H:i',
+                'tecnico' => 'required',
 
-            // $sql = "INSERT INTO `solicitudes`(`ClientePK`, `servicio`, `equipo`, `modo_atencion`, `detalle_problema`, `direccion`, `fecha`, `hora`,`created_at`, `updated_at`) VALUES ( $request->id,'$services','Laptop','A domicilio','Esta malita','En mi casa','9999-12-31', '23:59:59',CURRENT_TIMESTAMP(),CURRENT_TIMESTAMP())";
-            // $solicitud = DB::select($sql);
+            ]);
 
-            $solicitud = new Solicitud;
-            $solicitud->ClientePK=$request->id;
-            $solicitud->servicio=$services;
-            $solicitud->equipo='Laptop';
-            $solicitud->modo_atencion='A domicilio';
-            $solicitud->detalle_problema='Esta malita';
-            $solicitud->direccion='En mi casa';
-            $solicitud->fecha='9999-12-31';
-            $solicitud->hora='23:59:59';
-            $solicitud->save();
-
-            $SoliUsrRolTec->store($request, $solicitud->idSolicitud, 2,);
-                DB::commit();
-                
-            return json_encode('Solicitud creada');
-        } catch (Exception $e) {
-            DB::rollback();
+            $user_id = 3;
+            $servicios = $request->servicios;
+            $equipo = $request->equipo;
+            $atencion = $request->atencion;
+            $problema = $request->problema;
+            $direccion = $request->direccion;
+            $fecha = $request->fecha;
+            $hora = $request->hora;
+            $tecnico_id = $request->tecnico;
+        
+            $result = DB::select('CALL SP_Solicitud(?, ?, ?, ?, ?, ?, ?, ?, ?, @resp)',
+                                    array($user_id, $servicios, $equipo, $atencion, $problema, $direccion, $fecha, $hora, $tecnico_id));
+        
+            $response = DB::select('SELECT @resp AS respuesta');
+            $respuesta = $response[0]->respuesta;
+        
+            return json_encode($respuesta);
+        } catch (Exception $e) {           
 
             $msj = $e->getMessage();
-            return json_encode('Ocurrio un error y no se ha podido hacer la solicitud, intentelo nuevamente');
+            // return json_encode('Ocurrio un error y no se ha podido hacer la solicitud, intentelo nuevamente');
             return $msj;
         }
     }

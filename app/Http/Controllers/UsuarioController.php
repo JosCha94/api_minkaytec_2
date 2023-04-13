@@ -174,15 +174,15 @@ class UsuarioController extends Controller
 
             if ($request->nombres != null && $request->apellidos != null && $request->tipo_documento != null && $request->numero_documento != null && $request->telefono != null && $request->correo != null) {
 
-                $request->validate([
-                    'nombres' => 'required|regex:([A-Z][a-záéíóúñ]+[\s]?)',
-                    'apellidos' => 'required|regex:([A-Z][a-záéíóúñ]+[\s]?)',
-                    'tipo_documento' => 'required|in:DNI,CARNET_EXTRANJERIA',
-                    'numero_documento' => 'required|digits_between:8,12',
-                    'telefono' => 'required|digits:9',
-                    'correo' => 'required|email',
-                    'password' => 'required|min:6|max:10|',
-                ]);
+                // $request->validate([
+                //     'nombres' => 'required|regex:([A-Z][a-záéíóúñ]+[\s]?)',
+                //     'apellidos' => 'required|regex:([A-Z][a-záéíóúñ]+[\s]?)',
+                //     'tipo_documento' => 'required|in:DNI,CARNET_EXTRANJERIA',
+                //     'numero_documento' => 'required|digits_between:8,12',
+                //     'telefono' => 'required|digits:9',
+                //     'correo' => 'required|email',
+                //     'password' => 'required|min:6|max:10|',
+                // ]);
 
                 $usuario->nombres = $request->nombres;
                 $usuario->apellidos = $request->apellidos;

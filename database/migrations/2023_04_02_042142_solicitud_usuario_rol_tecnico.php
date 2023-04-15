@@ -32,6 +32,8 @@ return new class extends Migration
                 ->on('usuario_rol')
                 ->onDelete('no action')
                 ->onUpdate('no action');
+
+            $table->unique(['idSolicitud', 'TecnicoPK']);
         });
     }
 

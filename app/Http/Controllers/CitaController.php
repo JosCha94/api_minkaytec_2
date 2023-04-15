@@ -111,7 +111,7 @@ class CitaController extends Controller
             $hora_inicio = $request->hora_inicio;
 
         
-            $result = DB::select('CALL SP_createCita(?, ?, ?, @resp)',
+            $result = DB::select('CALL SP_updateCita(?, ?, ?, @resp)',
                                     array($SoliUsr_id,$fecha, $hora_inicio));
         
             $response = DB::select('SELECT @resp AS respuesta');

@@ -98,10 +98,17 @@ class SolicitudUsuarioRolTecnicoController extends Controller
     public function update(Request $request, $soliUsrRol_id = null, $estado = null)
     {
         try {
-            if ($request->$soliUsrRol_id != '' && $request->estado != '') {
+            // if ($request->$soliUsrRol_id != '' && $request->estado != '') {
+                $request->validate([
+                    'soliUsrRol_id' => 'required',
+                    'estado' => 'required',
+                    'obs' => 'nullable',
+                ]);
+
+
                 $soliUsrRol = $request->soliUsrRol_id;
                 $estado = $request->estado;
-                $obs = $request->estado;
+                $obs = $request->obs;
                 $result = DB::select('CALL SP_updateSolicitudTecnico(?, ?, ?, @resp)',
                                         array($soliUsrRol, $estado, $obs));
                 
@@ -109,12 +116,12 @@ class SolicitudUsuarioRolTecnicoController extends Controller
             $respuesta = $response[0]->respuesta;
         
             return json_encode($respuesta);
-            } else {
-                return response()->json([
-                    'estado' => 0,
-                    'message' => 'Datos incompletos'
-                ], 400);
-            }
+            // } else {
+            //     return response()->json([
+            //         'estado' => 0,
+            //         'message' => 'Datos incompletos'
+            //     ], 400);
+            // }
         } catch (Exception $e) {
             $msj = $e->getMessage();
             $code = $e->getCode();

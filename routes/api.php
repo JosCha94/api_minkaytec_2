@@ -4,6 +4,7 @@ use App\Http\Controllers\SolicitudController;
 use App\Http\Controllers\SolicitudUsuarioRolTecnicoController;
 use App\Http\Controllers\TecnicoController;
 use App\Http\Controllers\UsuarioRolController;
+use App\Http\Controllers\CitaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 /*
@@ -34,6 +35,8 @@ Route::put('/userrolupdate',[UsuarioRolController::class,'update']);
 // SOLICITUD
 Route::post('/solicitudcreate',[SolicitudController::class,'store']);
 
+// CITA
+Route::post('/citacreate',[CitaController::class,'store']);
 
 // SOLICITUD_USRROL
  Route::post('/createSoliTec',[SolicitudUsuarioRolTecnicoController::class,'store']);

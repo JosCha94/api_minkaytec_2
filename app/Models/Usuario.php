@@ -29,7 +29,7 @@ class Usuario extends Authenticatable
     ];
 
     protected $hidden = [
-        'password', 'remember_token', 'created_at','updated_at'
+        'password', 'remember_token',
     ];
     protected $casts = [
         'email_verified_at' => 'datetime',

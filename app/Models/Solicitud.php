@@ -10,6 +10,7 @@ class Solicitud extends Model
     use HasFactory;
 
     protected $table = 'solicitudes';
+
     protected $primaryKey = 'idSolicitud';
 
     protected $fillable = [
@@ -17,10 +18,17 @@ class Solicitud extends Model
         'servicio',
         'equipo',
         'modo_atencion',
-        'detalle_problema',
+        'descripcion',
         'direccion',
-        'fecha',
-        'hora',
-
+        'fecha_hora',
+        'estado',
     ];
+
+    public $timestamps = true;
+
+    // Relación con la tabla 'solicitud_usuario_rol'
+    public function SolicitudesUsuarioRol()
+    {
+        return $this->hasMany(SolicitudUsuarioRol::class, 'idSolicitud', 'idSolicitud');
+    }
 }
